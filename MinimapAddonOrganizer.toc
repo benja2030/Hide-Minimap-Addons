@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Minimap Addon Organizer
+## Notes: One minimap button that smoothly collapses and expands all your other minimap addon buttons. Right-click it for options.
+## Author: benja2030
+## Version: 0.1.0
+## SavedVariables: MinimapAddonOrganizerDB
+## IconTexture: Interface\Icons\INV_Misc_Bag_08
+
+Core.lua
+Options.lua
