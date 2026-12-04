@@ -4,7 +4,7 @@
 ## Author: benja2030
 ## Version: 0.1.0
 ## SavedVariables: MinimapAddonOrganizerDB
-## IconTexture: Interface\Icons\INV_Misc_Bag_08
+## IconTexture: Interface\Icons\INV_Scroll_03
 
 Core.lua
 Options.lua

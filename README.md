@@ -4,13 +4,13 @@ A World of Warcraft addon that adds one button to the minimap. Left-click it to 
 
 ## Install
 
-Copy this whole folder into:
+Download the latest `MinimapAddonOrganizer-vX.Y.Z-forever.zip` from the Releases page and extract it into:
 
 ```
 World of Warcraft\<game folder>\Interface\AddOns\
 ```
 
-The folder's name must match the `.toc` file's name, which is `MinimapAddonOrganizer`. If you rename the folder, rename `MinimapAddonOrganizer.toc` to match.
+You should end up with `Interface\AddOns\MinimapAddonOrganizer\MinimapAddonOrganizer.toc`. The folder's name must match the `.toc` file's name.
 
 If the addon list says **Out of date**, run `/dump select(4, GetBuildInfo())` in game and put that number on the `## Interface:` line of `MinimapAddonOrganizer.toc`.
 
@@ -35,3 +35,14 @@ If the addon list says **Out of date**, run `/dump select(4, GetBuildInfo())` in
 - `/mao rescan`: look for new minimap buttons
 - `/mao add <FrameName>`: manage a button that wasn't detected automatically (find its name with `/fstack`)
 - `/mao reset`: move the toggle button back to its default spot
+
+## Releasing
+
+Push a version tag, or run **Actions > Release > Run workflow** on GitHub and type the version:
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow builds `MinimapAddonOrganizer-v1.0.0-forever.zip` (with the version written into the `.toc`) and publishes it as a GitHub release.

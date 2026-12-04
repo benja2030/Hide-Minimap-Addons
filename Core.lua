@@ -17,7 +17,8 @@ local atan2 = math.atan2
 local tinsert, tsort = table.insert, table.sort
 local PI2 = math.pi * 2
 
-MAO.ICON = "Interface\\Icons\\INV_Misc_Bag_08"
+MAO.ICON_COLLAPSED = "Interface\\Icons\\INV_Scroll_03"   -- rolled parchment
+MAO.ICON_EXPANDED  = "Interface\\Icons\\INV_Misc_Note_01" -- unrolled parchment
 MAO.BACKDROP_TEMPLATE = BackdropTemplateMixin and "BackdropTemplate" or nil
 
 ---------------------------------------------------------------------------
@@ -579,12 +580,7 @@ end
 
 function MAO:UpdateToggleLook()
     if not self.toggle then return end
-    local icon = self.toggle.icon
-    if self.db.expanded then
-        icon:SetVertexColor(1, 1, 1)
-    else
-        icon:SetVertexColor(0.75, 0.75, 0.75)
-    end
+    self.toggle.icon:SetTexture(self.db.expanded and self.ICON_EXPANDED or self.ICON_COLLAPSED)
 end
 
 function MAO:CreateToggle()
@@ -609,7 +605,7 @@ function MAO:CreateToggle()
 
     local icon = t:CreateTexture(nil, "ARTWORK")
     icon:SetSize(17, 17)
-    icon:SetTexture(self.ICON)
+    icon:SetTexture(self.ICON_COLLAPSED)
     icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
     icon:SetPoint("TOPLEFT", 7, -6)
     t.icon = icon
